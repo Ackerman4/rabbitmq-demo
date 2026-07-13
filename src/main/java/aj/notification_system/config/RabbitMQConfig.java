@@ -2,6 +2,8 @@ package aj.notification_system.config;
 
 import aj.notification_system.constants.RabbitMQConstants;
 import org.springframework.amqp.core.*;
+import org.springframework.amqp.support.converter.JacksonJsonMessageConverter;
+import org.springframework.amqp.support.converter.MessageConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -26,5 +28,10 @@ public class RabbitMQConfig {
                 .bind(notificationQueue)
                 .to(notificationExchange)
                 .with(RabbitMQConstants.NOTIFICATION_ROUTING_KEY);
+    }
+
+    @Bean
+    public MessageConverter jacksonMessageConverter() {
+        return new JacksonJsonMessageConverter();
     }
 }

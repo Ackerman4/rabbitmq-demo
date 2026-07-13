@@ -7,7 +7,7 @@ public record NotificationResponseDto(
 
         String id,
 
-        String messageStatus
+        Boolean messageStatus
 
 ) {
 }
